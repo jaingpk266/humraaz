@@ -54,7 +54,7 @@ export function ChatLayout({
 
     const genericAvatar = PlaceHolderImages.find(img => img.id === 'avatar-generic')?.imageUrl || '';
     const newUser: User = {
-      id: username,
+      id: username.toLowerCase(),
       name: username,
       avatar: genericAvatar,
     };

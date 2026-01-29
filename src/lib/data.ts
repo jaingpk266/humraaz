@@ -23,21 +23,21 @@ const findImage = (id: string) =>
 
 export const users: User[] = [
   {
-    id: "user2",
+    id: "fatima",
     name: "Fatima",
     avatar: findImage("avatar-fatima"),
     lastMessage: "Sure, sounds good!",
     lastMessageTime: "10:42 AM",
   },
   {
-    id: "user3",
+    id: "ahmed",
     name: "Ahmed",
     avatar: findImage("avatar-ahmed"),
     lastMessage: "Haha, that's hilarious!",
     lastMessageTime: "9:15 AM",
   },
   {
-    id: "user4",
+    id: "zoya",
     name: "Zoya",
     avatar: findImage("avatar-zoya"),
     lastMessage: "See you tomorrow!",
@@ -46,11 +46,11 @@ export const users: User[] = [
 ];
 
 export const messages: Message[] = [
-    // These messages are between Ali and user2
+    // These messages are between ali and fatima
   {
     id: "msg1",
-    senderId: "Ali",
-    receiverId: "user2",
+    senderId: "ali",
+    receiverId: "fatima",
     content: "Hey Fatima, how are you?",
     timestamp: "10:30 AM",
     type: "text",
@@ -58,8 +58,8 @@ export const messages: Message[] = [
   },
   {
     id: "msg2",
-    senderId: "user2",
-    receiverId: "Ali",
+    senderId: "fatima",
+    receiverId: "ali",
     content: "Hi Ali! I'm good, thanks. How about you? Did you see that new design I shared?",
     timestamp: "10:31 AM",
     type: "text",
@@ -67,8 +67,8 @@ export const messages: Message[] = [
   },
   {
     id: "msg3",
-    senderId: "Ali",
-    receiverId: "user2",
+    senderId: "ali",
+    receiverId: "fatima",
     content: "I'm doing well. And yes, I just saw it. It looks amazing! Great work.",
     timestamp: "10:35 AM",
     type: "text",
@@ -76,8 +76,8 @@ export const messages: Message[] = [
   },
   {
     id: "msg4",
-    senderId: "Ali",
-    receiverId: "user2",
+    senderId: "ali",
+    receiverId: "fatima",
     content: findImage("chat-image-1"),
     timestamp: "10:36 AM",
     type: "image",
@@ -85,8 +85,8 @@ export const messages: Message[] = [
   },
   {
     id: "msg5",
-    senderId: "user2",
-    receiverId: "Ali",
+    senderId: "fatima",
+    receiverId: "ali",
     content: "Thanks! I was inspired by this view.",
     timestamp: "10:38 AM",
     type: "text",
@@ -94,8 +94,8 @@ export const messages: Message[] = [
   },
   {
     id: "msg6",
-    senderId: "user2",
-    receiverId: "Ali",
+    senderId: "fatima",
+    receiverId: "ali",
     content: "Let's catch up over a call later today to discuss the details.",
     timestamp: "10:40 AM",
     type: "text",
@@ -103,8 +103,8 @@ export const messages: Message[] = [
   },
   {
     id: "msg7",
-    senderId: "Ali",
-    receiverId: "user2",
+    senderId: "ali",
+    receiverId: "fatima",
     content: "Sure, sounds good!",
     timestamp: "10:42 AM",
     type: "text",
@@ -112,8 +112,8 @@ export const messages: Message[] = [
   },
   {
     id: "msg8",
-    senderId: "Ali",
-    receiverId: "user3",
+    senderId: "ali",
+    receiverId: "ahmed",
     content: "Ahmed, are you free for a quick game tonight?",
     timestamp: "9:10 AM",
     type: "text",
@@ -121,8 +121,8 @@ export const messages: Message[] = [
   },
   {
     id: "msg9",
-    senderId: "user3",
-    receiverId: "Ali",
+    senderId: "ahmed",
+    receiverId: "ali",
     content: "Haha, that's hilarious!",
     timestamp: "9:15 AM",
     type: "text",
@@ -130,8 +130,8 @@ export const messages: Message[] = [
   },
   {
     id: "msg10",
-    senderId: "user4",
-    receiverId: "Ali",
+    senderId: "zoya",
+    receiverId: "ali",
     content: "Meeting confirmed for 11 AM.",
     timestamp: "Yesterday",
     type: "text",
@@ -139,8 +139,8 @@ export const messages: Message[] = [
   },
   {
     id: "msg11",
-    senderId: "Ali",
-    receiverId: "user4",
+    senderId: "ali",
+    receiverId: "zoya",
     content: "See you tomorrow!",
     timestamp: "Yesterday",
     type: "text",

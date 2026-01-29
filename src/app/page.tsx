@@ -59,7 +59,7 @@ export default function Home() {
 
   const handleLogin = (username: string) => {
     const genericAvatar = PlaceHolderImages.find(img => img.id === 'avatar-generic')?.imageUrl || '';
-    const newUser: User = { id: username, name: username, avatar: genericAvatar };
+    const newUser: User = { id: username.toLowerCase(), name: username, avatar: genericAvatar };
     localStorage.setItem("humraaz-user", JSON.stringify(newUser));
     setLoggedInUser(newUser);
   };
