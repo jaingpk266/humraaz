@@ -5,30 +5,30 @@ import { useState } from "react";
 import { ChatList } from "./chat-list";
 import { Chat } from "./chat";
 import { cn } from "@/lib/utils";
-import { users as allUsersData } from "@/lib/data";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 interface ChatLayoutProps {
   users: User[];
   messages: Message[];
-  loggedInUserId: string;
+  loggedInUser: User;
+  setUsers: React.Dispatch<React.SetStateAction<User[]>>;
+  setMessages: React.Dispatch<React.SetStateAction<Message[]>>;
 }
 
 export function ChatLayout({
   users,
-  messages: initialMessages,
-  loggedInUserId,
+  messages,
+  loggedInUser,
+  setUsers,
+  setMessages,
 }: ChatLayoutProps) {
-  const [selectedUser, setSelectedUser] = useState<User | null>(users[0] || null);
-  const [messages, setMessages] = useState(initialMessages);
+  const [selectedUser, setSelectedUser] = useState<User | null>(users.length > 0 ? users[0] : null);
   
-  const loggedInUser = allUsersData.find(u => u.id === loggedInUserId) || { id: loggedInUserId, name: "You", avatar: "" };
-
-
   const handleSendMessage = (newMessageContent: string) => {
     if (!selectedUser) return;
     const newMessage: Message = {
       id: `msg${messages.length + 1}`,
-      senderId: loggedInUserId,
+      senderId: loggedInUser.id,
       receiverId: selectedUser.id,
       content: newMessageContent,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -37,6 +37,31 @@ export function ChatLayout({
     };
     setMessages([...messages, newMessage]);
   };
+
+  const handleSearchSubmit = (username: string) => {
+    if (!username) return;
+
+    const existingUser = users.find(u => u.name.toLowerCase() === username.toLowerCase());
+    if (existingUser) {
+      setSelectedUser(existingUser);
+      return;
+    }
+    
+    if (username.toLowerCase() === loggedInUser.name.toLowerCase()) {
+        // Can't add self
+        return;
+    }
+
+    const genericAvatar = PlaceHolderImages.find(img => img.id === 'avatar-generic')?.imageUrl || '';
+    const newUser: User = {
+      id: username,
+      name: username,
+      avatar: genericAvatar,
+    };
+    setUsers(prevUsers => [newUser, ...prevUsers]);
+    setSelectedUser(newUser);
+  };
+
 
   return (
     <div className="z-10 w-full h-full flex">
@@ -51,7 +76,7 @@ export function ChatLayout({
             users={users}
             selectedUser={selectedUser}
             onSelectUser={setSelectedUser}
-            loggedInUserId={loggedInUserId}
+            onSearchSubmit={handleSearchSubmit}
           />
         </div>
         <div
@@ -65,10 +90,10 @@ export function ChatLayout({
               user={selectedUser}
               messages={messages.filter(
                 (msg) =>
-                  (msg.senderId === loggedInUserId &&
+                  (msg.senderId === loggedInUser.id &&
                     msg.receiverId === selectedUser.id) ||
                   (msg.senderId === selectedUser.id &&
-                    msg.receiverId === loggedInUserId)
+                    msg.receiverId === loggedInUser.id)
               )}
               loggedInUser={loggedInUser}
               onSendMessage={handleSendMessage}
@@ -78,10 +103,10 @@ export function ChatLayout({
             <div className="flex flex-col items-center justify-center w-full h-full text-center">
               <div className="space-y-2">
                 <h2 className="text-2xl font-bold tracking-tight">
-                  Welcome to Humraaz Messenger
+                  Welcome, {loggedInUser.name}!
                 </h2>
                 <p className="text-muted-foreground">
-                  Select a chat to start a conversation.
+                  Select a chat or add a new user to start a conversation.
                 </p>
               </div>
             </div>

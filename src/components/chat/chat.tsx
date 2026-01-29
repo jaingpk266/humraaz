@@ -23,7 +23,7 @@ import { useToast } from "@/hooks/use-toast";
 interface ChatProps {
   user: UserType;
   messages: MessageType[];
-  loggedInUser: { id: string; name: string; avatar: string; };
+  loggedInUser: UserType;
   onSendMessage: (content: string) => void;
   onBack: () => void;
 }
